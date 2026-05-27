@@ -109,24 +109,6 @@ Using Python webcam collector:
 python "Ph_1/1st Face data Collection/data_collection.py"
 ```
 
-Or use the browser-based collector:
-
-```text
-Web_Face_Data_Collector/run_server.bat
-```
-
-Then open:
-
-```text
-http://127.0.0.1:8765
-```
-
-The browser collector captures images and downloads a ZIP in this format:
-
-```text
-face_dataset/<class_id>/<student_id>/img1.jpg
-```
-
 ### 3. Crop Face Images if Needed
 
 If images contain full-body photos, crop them to face-only images:
