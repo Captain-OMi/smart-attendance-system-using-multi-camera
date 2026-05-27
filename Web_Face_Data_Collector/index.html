@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <!-- Browser UI for collecting face images from mobile or desktop camera. -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Face Data Collector</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section class="capture-panel">
+      <header class="topbar">
+        <div>
+          <h1>Face Data Collector</h1>
+          <p id="storagePath">Output: face_dataset/class_id/student_id/imgN.jpg</p>
+        </div>
+        <div class="counter" id="counter">0 / 10</div>
+      </header>
+
+      <div class="form-grid">
+        <label>
+          Class ID
+          <input id="classId" type="text" autocomplete="off" placeholder="L1">
+        </label>
+        <label>
+          Student ID
+          <input id="studentId" type="text" autocomplete="off" placeholder="5394343">
+        </label>
+        <label>
+          Camera
+          <select id="cameraMode">
+            <option value="user">Front Camera</option>
+            <option value="environment">Back Camera</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="camera-stage">
+        <video id="camera" autoplay playsinline muted></video>
+        <canvas id="canvas" width="640" height="480"></canvas>
+        <div class="empty-state" id="emptyState">Camera preview will appear here</div>
+      </div>
+
+      <div class="actions">
+        <button id="startCamera" type="button">Start Camera</button>
+        <button id="switchCamera" type="button">Switch Camera</button>
+        <button id="capturePhoto" type="button" disabled>Capture</button>
+        <button id="resetStudent" type="button">Next Student</button>
+        <button id="downloadZip" type="button" disabled>Download Zip</button>
+      </div>
+
+      <p class="status" id="status">Enter class and student id, then start camera.</p>
+    </section>
+
+    <section class="thumb-strip" id="thumbStrip" aria-label="Captured images"></section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
